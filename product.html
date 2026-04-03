@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand - Grid Layout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #F7F8F9; font-family: 'Inter', sans-serif; color: #1C1C1C; }
+        .sidebar-container { width: 260px; }
+        .product-card { background: white; border: 1px solid #DEE2E7; border-radius: 6px; padding: 15px; transition: 0.3s; }
+        .product-card:hover { border-color: #0D6EFD; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .img-container { height: 180px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+<header class="bg-white border-b">
+
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+        
+        <!-- LEFT: BRAND -->
+        <div class="text-3xl font-bold text-[#0D6EFD] flex items-center">
+            <div class="bg-[#0D6EFD] text-white p-2 rounded-lg mr-2">
+                <i class="fas fa-shopping-bag"></i>
+            </div>
+            Brand
+        </div>
+
+        <!-- CENTER: SEARCH -->
+        <div class="flex-1 max-w-2xl mx-10 flex border-2 border-[#0D6EFD] rounded-lg overflow-hidden">
+            <input type="text" placeholder="Search" class="w-full px-4 py-2 outline-none">
+            
+            <select class="border-l px-3 bg-white outline-none">
+                <option>All category</option>
+            </select>
+
+            <button class="bg-[#0D6EFD] text-white px-8 py-2 font-semibold">
+                Search
+            </button>
+        </div>
+
+        <div class="flex space-x-6 text-[#8B96A5] text-[12px] text-center shrink-0">
+            <div class="cursor-pointer hover:text-[#0D6EFD]">
+                <i class="fas fa-user text-[20px] mb-1 block mx-auto"></i> 
+                Profile
+            </div>
+            <div class="cursor-pointer hover:text-[#0D6EFD]">
+                <i class="fas fa-comment text-[20px] mb-1 block mx-auto"></i> 
+                Message
+            </div>
+            <div class="cursor-pointer hover:text-[#0D6EFD]">
+                <i class="fas fa-heart text-[20px] mb-1 block mx-auto"></i> 
+                Orders
+            </div>
+            <a href="cart.html" class="cursor-pointer hover:text-[#0D6EFD] text-center">
+    <i class="fas fa-shopping-cart text-[20px] mb-1 block mx-auto"></i> 
+    <span class="text-[12px] text-[#8B96A5]">My cart</span>
+</a>
+
+    </div>
+
+</header>
+ 
+    <!-- SECOND NAVBAR -->
+<div class="bg-[#F7F8F9] border-b">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between text-sm">
+        
+        <!-- LEFT SIDE -->
+        <div class="flex items-center gap-6 text-[#1C1C1C]">
+
+            <!-- ALL CATEGORY -->
+            <div class="flex items-center gap-2 cursor-pointer hover:text-[#0D6EFD]">
+                <i class="fas fa-bars"></i>
+                <span>All category</span>
+               
+            </div>
+
+            <a href="#" class="hover:text-[#0D6EFD]">Hot offers</a>
+            <a href="#" class="hover:text-[#0D6EFD]">Gift boxes</a>
+            <a href="#" class="hover:text-[#0D6EFD]">Projects</a>
+            <a href="#" class="hover:text-[#0D6EFD]">Menu item</a>
+
+            <!-- HELP DROPDOWN -->
+            <div class="relative group cursor-pointer">
+                <div class="flex items-center gap-1 hover:text-[#0D6EFD]">
+                    Help <i class="fas fa-chevron-down text-xs"></i>
+                </div>
+
+                <div class="absolute hidden group-hover:block bg-white border mt-2 rounded shadow-md w-40 z-50">
+                    <div class="px-4 py-2 hover:bg-gray-100">Support</div>
+                    <div class="px-4 py-2 hover:bg-gray-100">Contact</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="flex items-center gap-6 text-[#1C1C1C] font-medium text-sm">
+
+    <div class="relative group">
+        <div id="currencyBtn" class="flex items-center gap-1 cursor-pointer hover:text-[#0D6EFD]">
+            <span id="selectedCurrency">English, USD</span>
+            <i class="fas fa-chevron-down text-[10px] text-gray-400"></i>
+        </div>
+
+        <div id="currencyMenu" class="hidden absolute right-0 bg-white border border-gray-200 mt-2 rounded-md shadow-lg w-40 z-50 py-1">
+            <div class="px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectCurrency('English, USD')">English, USD</div>
+            <div class="px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectCurrency('Urdu, PKR')">Urdu, PKR</div>
+            <div class="px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectCurrency('German, EUR')">German, EUR</div>
+        </div>
+    </div>
+
+    <div class="relative group">
+        <div id="shipBtn" class="flex items-center gap-2 cursor-pointer hover:text-[#0D6EFD]">
+            <span>Ship to</span>
+            <img id="selectedFlag" src="https://flagcdn.com/w20/de.png" class="w-5 h-auto rounded-sm">
+            <i class="fas fa-chevron-down text-[10px] text-gray-400"></i>
+        </div>
+
+        <div id="shipMenu" class="hidden absolute right-0 bg-white border border-gray-200 mt-2 rounded-md shadow-lg w-44 z-50 py-1">
+            <div class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectCountry('Germany','https://flagcdn.com/w20/de.png')">
+                <img src="https://flagcdn.com/w20/de.png" class="w-5"> Germany
+            </div>
+            <div class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectCountry('Pakistan','https://flagcdn.com/w20/pk.png')">
+                <img src="https://flagcdn.com/w20/pk.png" class="w-5"> Pakistan
+            </div>
+            <div class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectCountry('USA','https://flagcdn.com/w20/us.png')">
+                <img src="https://flagcdn.com/w20/us.png" class="w-5"> USA
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+
+    </div>
+</div>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<main class="container mx-auto px-4 py-6 font-sans">
+    <div class="text-[#8B96A5] text-sm mb-5 flex gap-2 items-center">
+        <span>Home</span> <i class="fas fa-chevron-right text-[10px]"></i>
+        <span>Clothings</span> <i class="fas fa-chevron-right text-[10px]"></i>
+        <a href="#" class="hover:text-[#0D6EFD]">Men's wear</a> <i class="fas fa-chevron-right text-[10px]"></i>
+        <span class="text-[#505050]">Summer clothing</span>
+    </div>
+
+    <div class="bg-white border border-[#DEE2E7] rounded-md p-5 flex flex-col lg:flex-row gap-8">
+        
+        <div class="lg:w-[380px]">
+            <div class="border border-[#DEE2E7] rounded-lg flex justify-center items-center mb-4 bg-white overflow-hidden aspect-square">
+                <img src="index/1.jpg" alt="Men's Polo Shirt" class="w-full h-full object-contain p-6 bg-[#f8f8f8]">
+            </div>
+            <div class="flex gap-2 justify-between">
+                <div class="w-14 h-14 border-2 border-[#0D6EFD] rounded-md overflow-hidden cursor-pointer">
+                    <img src="index/4.jpg" class="w-full h-full object-cover">
+                </div>
+                <div class="w-14 h-14 border border-[#DEE2E7] rounded-md overflow-hidden cursor-pointer opacity-60">
+                    <img src="index/1.jpg" class="w-full h-full object-cover">
+                </div>
+                <div class="w-14 h-14 border border-[#DEE2E7] rounded-md overflow-hidden cursor-pointer opacity-60">
+                    <img src="index/5.jpg" class="w-full h-full object-cover">
+                </div>
+                <div class="w-14 h-14 border border-[#DEE2E7] rounded-md overflow-hidden cursor-pointer opacity-60">
+                    <img src="index/5.jpg" class="w-full h-full object-cover">
+                </div>
+                <div class="w-14 h-14 border border-[#DEE2E7] rounded-md overflow-hidden cursor-pointer opacity-60">
+                    <img src="index/boy.jpg" class="w-full h-full object-cover">
+                </div>
+                <div class="w-14 h-14 border border-[#DEE2E7] rounded-md overflow-hidden cursor-pointer opacity-60">
+                    <img src="index/4.jpg" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1">
+            <div class="flex items-center gap-2 text-[#00B517] mb-2 font-medium">
+                <i class="fas fa-check text-xs"></i> <span>In stock</span>
+            </div>
+            <h1 class="text-xl font-semibold text-[#1C1C1C] mb-3 leading-tight">
+                Mens Long Sleeve T-shirt Cotton Base Layer Slim Muscle
+            </h1>
+
+            <div class="flex items-center gap-4 mb-4 text-sm text-[#8B96A5]">
+                <div class="flex items-center text-[#FF9017]">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star text-gray-300"></i>
+                    <span class="ml-2 font-bold text-[#FF9017]">9.3</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-comment text-gray-300"></i> 32 reviews
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-shopping-basket text-gray-300"></i> 154 sold
+                </div>
+            </div>
+
+            <div class="bg-[#FFF0DF] p-4 flex gap-10 mb-6 rounded-sm">
+                <div>
+                    <div class="text-[#EB001B] text-lg font-bold">$98.00</div>
+                    <div class="text-xs text-[#606060]">50-100 pcs</div>
+                </div>
+                <div class="border-l border-[#DEE2E7] pl-8">
+                    <div class="text-[#1C1C1C] text-lg font-bold">$90.00</div>
+                    <div class="text-xs text-[#606060]">100-700 pcs</div>
+                </div>
+                <div class="border-l border-[#DEE2E7] pl-8">
+                    <div class="text-[#1C1C1C] text-lg font-bold">$78.00</div>
+                    <div class="text-xs text-[#606060]">700+ pcs</div>
+                </div>
+            </div>
+
+            <div class="space-y-4 text-sm border-t border-[#DEE2E7] pt-4">
+                <div class="flex"><span class="w-32 text-[#8B96A5]">Price:</span> <span class="text-[#505050]">Negotiable</span></div>
+                <div class="flex border-t border-[#f1f1f1] pt-3"><span class="w-32 text-[#8B96A5]">Type:</span> <span class="text-[#505050]">Classic shoes</span></div>
+                <div class="flex"><span class="w-32 text-[#8B96A5]">Material:</span> <span class="text-[#505050]">Plastic material</span></div>
+                <div class="flex"><span class="w-32 text-[#8B96A5]">Design:</span> <span class="text-[#505050]">Modern nice</span></div>
+                
+                <div class="pt-2 border-t border-[#DEE2E7] space-y-3">
+                    <div class="flex"><span class="w-32 text-[#8B96A5]">Customization:</span> <span class="text-[#505050]">Customized logo and design custom packages</span></div>
+                    <div class="flex"><span class="w-32 text-[#8B96A5]">Protection:</span> <span class="text-[#505050]">Refund Policy</span></div>
+                    <div class="flex"><span class="w-32 text-[#8B96A5]">Warranty:</span> <span class="text-[#505050]">2 years full warranty</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full lg:w-[280px]">
+            <div class="border border-[#DEE2E7] rounded-md p-4 shadow-sm bg-white">
+                <div class="flex gap-3 mb-4">
+                    <div class="w-12 h-12 bg-[#C6F3F1] text-[#4CA7A7] flex items-center justify-center font-bold text-2xl rounded">R</div>
+                    <div class="flex flex-col">
+                        <span class="text-[#1C1C1C] text-sm">Supplier</span>
+                        <span class="text-[#1C1C1C] font-medium">Guanjoi Trading LLC</span>
+                    </div>
+                </div>
+                
+                <hr class="mb-4 border-[#DEE2E7]">
+                
+                <div class="space-y-3 text-[#8B96A5] text-sm">
+                    <div class="flex items-center gap-3">
+                        <img src="https://flagcdn.com/w20/de.png" class="w-5" alt="Germany"> Germany, Berlin
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-shield-alt w-5 text-center text-gray-400"></i> Verified Seller
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-globe w-5 text-center text-gray-400"></i> Worldwide shipping
+                    </div>
+                </div>
+
+                <div class="mt-5 space-y-2">
+                    <button class="w-full bg-[#0D6EFD] text-white py-2 rounded-md font-medium hover:bg-blue-700 transition">Send inquiry</button>
+                    <button class="w-full border border-[#DEE2E7] text-[#0D6EFD] py-2 rounded-md font-medium hover:bg-gray-50 transition">Seller's profile</button>
+                </div>
+            </div>
+
+            <button class="w-full flex items-center justify-center gap-2 text-[#0D6EFD] font-medium mt-4 hover:text-blue-800 text-sm">
+                <i class="far fa-heart"></i> Save for later
+            </button>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>
+<main class="container mx-auto px-4 py-8">
+
+    <div class="flex flex-col lg:flex-row gap-6 mb-8">
+        
+        <div class="flex-1 bg-white border border-[#DEE2E7] rounded-md overflow-hidden self-start">
+            <div class="flex border-b border-[#DEE2E7] text-[#8B96A5] font-medium text-sm md:text-base">
+                <button class="px-4 md:px-6 py-4 text-[#0D6EFD] border-b-2 border-[#0D6EFD]">Description</button>
+                <button class="px-4 md:px-6 py-4 hover:bg-gray-50">Reviews</button>
+                <button class="px-4 md:px-6 py-4 hover:bg-gray-50">Shipping</button>
+                <button class="px-4 md:px-6 py-4 hover:bg-gray-50">About seller</button>
+            </div>
+
+            <div class="p-6">
+                <p class="text-[#505050] leading-relaxed mb-6">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                </p>
+
+                <div class="overflow-x-auto mb-6">
+                    <table class="w-full lg:w-[500px] text-sm text-[#505050] border border-[#DEE2E7]">
+                        <tr>
+                            <td class="bg-[#F7F8F9] px-4 py-2 border-r border-b border-[#DEE2E7] font-medium w-1/3">Model</td>
+                            <td class="px-4 py-2 border-b border-[#DEE2E7]">#8786867</td>
+                        </tr>
+                        <tr>
+                            <td class="bg-[#F7F8F9] px-4 py-2 border-r border-b border-[#DEE2E7] font-medium">Style</td>
+                            <td class="px-4 py-2 border-b border-[#DEE2E7]">Classic style</td>
+                        </tr>
+                        <tr>
+                            <td class="bg-[#F7F8F9] px-4 py-2 border-r border-b border-[#DEE2E7] font-medium">Certificate</td>
+                            <td class="px-4 py-2 border-b border-[#DEE2E7]">ISO-898921212</td>
+                        </tr>
+                        <tr>
+                            <td class="bg-[#F7F8F9] px-4 py-2 border-r border-b border-[#DEE2E7] font-medium">Size</td>
+                            <td class="px-4 py-2 border-b border-[#DEE2E7]">34mm x 450mm x 19mm</td>
+                        </tr>
+                        <tr>
+                            <td class="bg-[#F7F8F9] px-4 py-2 border-r font-medium">Memory</td>
+                            <td class="px-4 py-2">36GB RAM</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <ul class="space-y-3 text-[#505050] text-sm">
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-gray-400 mt-1"></i> Some great feature name here</li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-gray-400 mt-1"></i> Lorem ipsum dolor sit amet, consectetur</li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-gray-400 mt-1"></i> Duis aute irure dolor in reprehenderit</li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-gray-400 mt-1"></i> Some great feature name here</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="w-full lg:w-[280px] bg-white border border-[#DEE2E7] rounded-md p-4 shrink-0">
+            <h3 class="font-bold text-[#1C1C1C] mb-5">You may like</h3>
+            <div class="space-y-5">
+                <div class="flex gap-3">
+                    <div class="w-20 h-20 border border-[#DEE2E7] rounded flex items-center justify-center p-2 bg-white">
+                        <img src="index/coat.png" class="object-contain">
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm text-[#1C1C1C] leading-tight mb-1">Men Blazers Sets Elegant Formal</p>
+                        <p class="text-sm text-[#8B96A5]">$7.00 - $99.50</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-20 h-20 border border-[#DEE2E7] rounded flex items-center justify-center p-2 bg-white">
+                        <img src="index/shirt.png" class="object-contain">
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm text-[#1C1C1C] leading-tight mb-1">Men Shirt Sleeve Polo Contrast</p>
+                        <p class="text-sm text-[#8B96A5]">$7.00 - $99.50</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-20 h-20 border border-[#DEE2E7] rounded flex items-center justify-center p-2 bg-white">
+                        <img src="index/jacket.jpg" class="object-contain">
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm text-[#1C1C1C] leading-tight mb-1">Apple Watch Series Space Gray</p>
+                        <p class="text-sm text-[#8B96A5]">$7.00 - $99.50</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-20 h-20 border border-[#DEE2E7] rounded flex items-center justify-center p-2 bg-white">
+                        <img src="index/blue.png" class="object-contain">
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm text-[#1C1C1C] leading-tight mb-1">Basketball Crew Socks Long Stuff</p>
+                        <p class="text-sm text-[#8B96A5]">$7.00 - $99.50</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-20 h-20 border border-[#DEE2E7] rounded flex items-center justify-center p-2 bg-white">
+                        <img src="index/bag.png" class="object-contain">
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm text-[#1C1C1C] leading-tight mb-1">New Summer Men's Castrol T-Shirts</p>
+                        <p class="text-sm text-[#8B96A5]">$7.00 - $99.50</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white border border-[#DEE2E7] rounded-md p-6 mb-8">
+    <h3 class="font-bold text-xl mb-6 text-[#1C1C1C]">Related products</h3>
+    
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        
+        <div class="group cursor-pointer">
+            <div class="bg-[#F7F7F7] rounded-md aspect-square flex items-center justify-center p-4 mb-3 overflow-hidden border border-[#EEEEEE]">
+                <img src="index/wallet.png" 
+                     alt="Product"
+                     class="w-full h-full object-contain group-hover:scale-110 transition-all duration-300">
+            </div>
+            <div class="h-14"> <p class="text-[#505050] text-sm font-medium leading-tight mb-1 line-clamp-2">Xiaomi Redmi 8 Original</p>
+                <p class="text-[#8B96A5] text-sm">$32.00 - $40.00</p>
+            </div>
+        </div>
+        <div class="group cursor-pointer">
+            <div class="bg-[#F7F7F7] rounded-md aspect-square flex items-center justify-center p-4 mb-3 overflow-hidden border border-[#EEEEEE]">
+                <img src="index/watch.png" class="w-full h-full object-contain group-hover:scale-110 transition-all duration-300">
+            </div>
+            <div class="h-14">
+                <p class="text-[#505050] text-sm font-medium leading-tight mb-1 line-clamp-2">Apple Watch S7</p>
+                <p class="text-[#8B96A5] text-sm">$32.00 - $40.00</p>
+            </div>
+        </div>
+
+        <div class="group cursor-pointer">
+            <div class="bg-[#F7F7F7] rounded-md aspect-square flex items-center justify-center p-4 mb-3 overflow-hidden border border-[#EEEEEE]">
+                <img src="index/headphones.png" class="w-full h-full object-contain group-hover:scale-110 transition-all duration-300">
+            </div>
+            <div class="h-14">
+                <p class="text-[#505050] text-sm font-medium leading-tight mb-1 line-clamp-2">Headphones Wireless</p>
+                <p class="text-[#8B96A5] text-sm">$32.00 - $40.00</p>
+            </div>
+        </div>
+
+        <div class="group cursor-pointer">
+            <div class="bg-[#F7F7F7] rounded-md aspect-square flex items-center justify-center p-4 mb-3 overflow-hidden border border-[#EEEEEE]">
+                <img src="index/short.png" class="w-full h-full object-contain group-hover:scale-110 transition-all duration-300">
+            </div>
+            <div class="h-14">
+                <p class="text-[#505050] text-sm font-medium leading-tight mb-1 line-clamp-2">Men Shorts Denim</p>
+                <p class="text-[#8B96A5] text-sm">$32.00 - $40.00</p>
+            </div>
+        </div>
+
+        <div class="group cursor-pointer">
+            <div class="bg-[#F7F7F7] rounded-md aspect-square flex items-center justify-center p-4 mb-3 overflow-hidden border border-[#EEEEEE]">
+                <img src="index/jug.png" class="w-full h-full object-contain group-hover:scale-110 transition-all duration-300">
+            </div>
+            <div class="h-14">
+                <p class="text-[#505050] text-sm font-medium leading-tight mb-1 line-clamp-2">Electric Kettle Black</p>
+                <p class="text-[#8B96A5] text-sm">$32.00 - $40.00</p>
+            </div>
+        </div>
+
+        <div class="group cursor-pointer">
+            <div class="bg-[#F7F7F7] rounded-md aspect-square flex items-center justify-center p-4 mb-3 overflow-hidden border border-[#EEEEEE]">
+                <img src="index/cart.jpg" class="w-full h-full object-contain group-hover:scale-110 transition-all duration-300">
+            </div>
+            <div class="h-14">
+                <p class="text-[#505050] text-sm font-medium leading-tight mb-1 line-clamp-2">Leather Organizer</p>
+                <p class="text-[#8B96A5] text-sm">$32.00 - $40.00</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    <div class="bg-[#0D6EFD] rounded-md p-6 md:p-8 flex flex-col md:flex-row items-center justify-between text-white relative overflow-hidden">
+        <div class="z-10 text-center md:text-left">
+            <h2 class="text-2xl font-bold mb-2">Super discount on more than 100 USD</h2>
+            <p class="opacity-80 text-sm">Have you ever finally just write dummy info</p>
+        </div>
+        <button class="bg-[#FF9017] text-white px-8 py-3 rounded-lg font-bold mt-6 md:mt-0 hover:bg-[#e07d14] shadow-lg transition-all z-10">
+            Shop now
+        </button>
+        <div class="absolute right-0 top-0 h-full w-1/4 bg-[#127FFF] -skew-x-12 translate-x-10 hidden md:block"></div>
+    </div>
+
+</main>
+<footer class="bg-white border-t pt-10 pb-6 font-sans">
+    <div class="container mx-auto px-6">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 mb-10">
+            
+            <div class="lg:col-span-4">
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="bg-blue-500 p-2 rounded-lg text-white">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                    </div>
+                    <span class="text-blue-500 text-2xl font-bold">Brand</span>
+                </div>
+                <p class="text-gray-600 text-[15px] leading-relaxed mb-6 max-w-xs">
+                    Best information about the company goes here but now lorem ipsum is
+                </p>
+                <div class="flex space-x-3">
+                    <a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-300 rounded-full text-white hover:bg-blue-600 transition">
+                        <i class="fab fa-facebook-f text-sm"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-300 rounded-full text-white hover:bg-blue-400 transition">
+                        <i class="fab fa-twitter text-sm"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-300 rounded-full text-white hover:bg-blue-700 transition">
+                        <i class="fab fa-linkedin-in text-sm"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-300 rounded-full text-white hover:bg-pink-500 transition">
+                        <i class="fab fa-instagram text-sm"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-300 rounded-full text-white hover:bg-red-600 transition">
+                        <i class="fab fa-youtube text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">About</h4>
+                    <ul class="text-gray-400 space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-gray-600">About Us</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Find store</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Categories</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Blogs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">Partnership</h4>
+                    <ul class="text-gray-400 space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-gray-600">About Us</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Find store</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Categories</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Blogs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">Information</h4>
+                    <ul class="text-gray-400 space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-gray-600">Help Center</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Money Refund</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Shipping</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Contact us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">For users</h4>
+                    <ul class="text-gray-400 space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-gray-600">Login</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Register</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Settings</a></li>
+                        <li><a href="#" class="hover:text-gray-600">My Orders</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2">
+                <h4 class="font-bold text-gray-800 mb-4">Get app</h4>
+                <div class="flex flex-col space-y-2">
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" class="w-32 cursor-pointer shadow-sm rounded-md" alt="App Store">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" class="w-32 cursor-pointer shadow-sm rounded-md" alt="Google Play">
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <div class="bg-gray-100 border-t py-4">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+            <p>© 2026 E.COMMERCE</p>
+            <div class="flex items-center space-x-2 cursor-pointer mt-3 md:mt-0">
+               <img src="https://flagcdn.com/w20/gb.png" class="w-5" alt="English"> 
+                <span class="flex items-center">English <i class="fas fa-chevron-up ml-2 text-[10px]"></i></span>
+            </div>
+        </div>
+    </div>
+
+</footer>

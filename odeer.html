@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | Al Ansar Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .order-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .order-card:hover { transform: translateY(-4px); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08); }
+        .tab-active { color: #2563eb; border-bottom: 2px solid #2563eb; font-weight: 700; }
+        .custom-scrollbar::-webkit-scrollbar { height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #E2E8F0; border-radius: 10px; }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+
+    <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+            <div>
+                <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight">My Orders</h1>
+                <p class="text-slate-500 mt-2 font-medium">Check the status of your recent purchases and returns.</p>
+            </div>
+            <div class="relative w-full md:w-72 group">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
+                <input type="text" placeholder="Search by Order ID..." 
+                    class="w-full pl-12 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all shadow-sm">
+            </div>
+        </div>
+
+        <div class="flex gap-8 border-b border-slate-200 mb-10 overflow-x-auto custom-scrollbar pb-0.5">
+            <button class="tab-active pb-4 text-sm whitespace-nowrap px-2">All Orders</button>
+            <button class="text-slate-500 pb-4 text-sm font-medium hover:text-slate-800 transition-colors whitespace-nowrap px-2">In Transit</button>
+            <button class="text-slate-500 pb-4 text-sm font-medium hover:text-slate-800 transition-colors whitespace-nowrap px-2">Delivered</button>
+            <button class="text-slate-500 pb-4 text-sm font-medium hover:text-slate-800 transition-colors whitespace-nowrap px-2">Cancelled</button>
+        </div>
+
+        <div class="space-y-8">
+
+            <div class="order-card bg-white border border-slate-100 rounded-[32px] overflow-hidden shadow-sm">
+                <div class="bg-blue-50/40 px-8 py-5 border-b border-slate-100 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex gap-10">
+                        <div>
+                            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-1">Order Placed</p>
+                            <p class="text-sm font-bold text-slate-800">Mar 31, 2026</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-1">Total</p>
+                            <p class="text-sm font-bold text-slate-900">$145.99</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-1">Order #ANS-9912</p>
+                        <button class="text-xs font-bold text-blue-600 hover:text-blue-700 underline underline-offset-4">View Invoice</button>
+                    </div>
+                </div>
+                <div class="p-8 flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-32 h-32 rounded-[24px] bg-slate-100 overflow-hidden ring-4 ring-slate-50 flex-shrink-0">
+                        <img src="index/sarii (1).jpg" class="w-full h-full object-cover" alt="Saree">
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100 text-blue-700 mb-4">
+                            <span class="w-2 h-2 bg-blue-600 rounded-full animate-ping"></span>
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest">In Transit</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Premium Banarasi Silk Saree</h3>
+                        <p class="text-sm text-slate-500 mt-2 leading-relaxed">Currently at <span class="text-slate-800 font-semibold">Karachi Central Hub</span>. Out for delivery by 8:00 PM tomorrow.</p>
+                    </div>
+                    <div class="flex flex-col gap-3 w-full md:w-48">
+                        <button class="w-full py-4 bg-blue-600 text-white text-xs font-bold rounded-2xl shadow-xl shadow-blue-100 hover:bg-blue-700 transition-all active:scale-95">Track Package</button>
+                        <button class="w-full py-4 bg-white border border-slate-200 text-slate-600 text-xs font-bold rounded-2xl hover:bg-slate-50 transition-all">Order Help</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-card bg-white border border-slate-100 rounded-[32px] overflow-hidden shadow-sm border-l-8 border-l-green-500">
+                <div class="bg-slate-50/50 px-8 py-5 border-b border-slate-100 flex justify-between items-center">
+                    <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest">Delivered on March 25, 2026</p>
+                    <p class="text-xs font-bold text-slate-800">#ANS-8821</p>
+                </div>
+                <div class="p-8 flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-32 h-32 rounded-[24px] bg-slate-100 overflow-hidden grayscale-[0.2] flex-shrink-0">
+                        <img src="index/sarii (12).jpg" class="w-full h-full object-cover" alt="Kurta">
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-100 text-green-700 mb-4 border border-green-200">
+                            <i class="fas fa-check-circle text-[10px]"></i>
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest">Delivered</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Cotton Floral Print Kurta</h3>
+                        <p class="text-sm text-slate-500 mt-2">The package was handed to the customer at the reception desk.</p>
+                    </div>
+                    <div class="flex flex-col gap-3 w-full md:w-48">
+                        <button class="w-full py-4 bg-slate-900 text-white text-xs font-bold rounded-2xl hover:bg-slate-800 transition-all active:scale-95 shadow-lg shadow-slate-200">Buy Again</button>
+                        <button class="w-full py-4 bg-white border border-slate-200 text-slate-600 text-xs font-bold rounded-2xl hover:bg-slate-50 transition-all">Leave Review</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-card bg-white border border-slate-100 rounded-[32px] overflow-hidden shadow-sm opacity-80">
+                <div class="p-8 flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-32 h-32 rounded-[24px] bg-slate-200 overflow-hidden grayscale flex-shrink-0">
+                        <img src="index/sarii (12).jpg" class="w-full h-full object-cover" alt="Scarf">
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 text-red-600 border border-red-100 mb-4">
+                            <i class="fas fa-times-circle text-[10px]"></i>
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest">Cancelled</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-400 line-through">Designer Silk Scarf</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed italic">Cancellation reason: Out of stock. Your refund of $45.00 has been initiated.</p>
+                    </div>
+                    <div class="flex flex-col gap-3 w-full md:w-48">
+                        <button class="w-full py-4 bg-slate-100 text-slate-500 text-xs font-bold rounded-2xl cursor-not-allowed">Policy Details</button>
+                        <button class="w-full py-2 text-red-500 text-[11px] font-bold hover:bg-red-50 rounded-xl transition-all">Remove from History</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-16 bg-gradient-to-br from-slate-900 to-blue-900 p-10 rounded-[48px] shadow-2xl relative overflow-hidden text-white flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="relative z-10 text-center md:text-left">
+                <h4 class="text-2xl font-bold mb-2 tracking-tight">Need help with an order?</h4>
+                <p class="text-blue-200 text-sm opacity-90 max-w-sm font-medium">Our customer support is available 24/7 to assist you with tracking or returns.</p>
+            </div>
+            <div class="flex gap-4 relative z-10 w-full md:w-auto">
+                <button class="flex-1 md:flex-none px-10 py-4 bg-white text-blue-900 font-extrabold rounded-2xl hover:scale-105 transition-all shadow-xl">Chat with us</button>
+            </div>
+            <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl"></div>
+        </div>
+    </div>
+
+</body>
+</html>

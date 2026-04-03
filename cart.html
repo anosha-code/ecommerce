@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Page - Updated Layout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .custom-gray { color: #8B96A5; }
+        .bg-main { background-color: #F7FAFC; }
+    </style>
+</head>
+<body class="bg-main font-sans">
+    <header class="bg-white border-b sticky top-0 z-50">
+    <div class="max-w-[1200px] mx-auto px-4 h-20 flex items-center justify-between">
+        
+        <div class="flex items-center flex-shrink-0">
+            <div class="bg-[#0D6EFD] w-11 h-11 flex items-center justify-center rounded-lg shadow-[2px_2px_0px_#DEE2E7] mr-3">
+                <i class="fas fa-shopping-bag text-white text-xl"></i>
+            </div>
+            <span class="text-[#0D6EFD] text-2xl font-bold tracking-tight">Brand</span>
+        </div>
+
+        <div class="hidden md:flex flex-grow max-w-[500px] mx-10">
+            <div class="flex w-full border-2 border-[#0D6EFD] rounded-lg overflow-hidden">
+                <input type="text" placeholder="Search" class="w-full px-4 py-2 outline-none text-sm">
+                <button class="bg-[#0D6EFD] text-white px-6 py-2 font-medium hover:bg-blue-700 transition">
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-6 text-[#8B96A5] text-[12px] text-center">
+            <a href="profile.html" class="group cursor-pointer hover:text-[#0D6EFD]">
+                <i class="fas fa-user block text-xl mb-1 mx-auto group-hover:scale-110 transition-transform"></i>
+                <span>Profile</span>
+            </a>
+            <a href="message.html" class="group cursor-pointer hover:text-[#0D6EFD]">
+                <i class="fas fa-comment block text-xl mb-1 mx-auto group-hover:scale-110 transition-transform"></i>
+                <span>Message</span>
+            </a>
+            <a href="odeer.html" class="group cursor-pointer hover:text-[#0D6EFD]">
+                <i class="fas fa-heart block text-xl mb-1 mx-auto group-hover:scale-110 transition-transform"></i>
+                <span>Orders</span>
+            </a>
+            <a href="cart.html" class="group cursor-pointer text-[#0D6EFD] font-medium">
+                <div class="relative inline-block">
+                    <i class="fas fa-shopping-cart block text-xl mb-1 mx-auto"></i>
+                    <span class="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center border border-white">3</span>
+                </div>
+                <p>My cart</p>
+            </a>
+        </div>
+    </div>
+</header>
+
+   
+
+    <main class="max-w-[1200px] mx-auto py-8 px-4">
+        <h1 class="text-2xl font-semibold mb-6">My cart (3)</h1>
+
+        <div class="flex flex-col lg:flex-row gap-6">
+            
+            <div class="flex-grow space-y-4">
+                <div class="bg-white p-5 rounded-lg border border-gray-200">
+                    
+                    <div class="flex flex-col md:flex-row items-start border-b border-gray-100 pb-5 mb-5">
+                        <img src="index/blue.png" class="w-24 h-24 rounded border p-2 object-contain">
+                        <div class="ml-4 flex-1 mt-2 md:mt-0">
+                            <h3 class="text-[#1C1C1C] font-medium leading-tight">T-shirts with multiple colors, for men and lady</h3>
+                            <p class="text-sm custom-gray mt-1">Size: medium, Color: blue, Material: Plastic<br>Seller: Artel Market</p>
+                            <div class="flex gap-2 mt-3">
+                                <button class="text-red-500 border border-red-100 px-3 py-1 rounded text-xs font-medium hover:bg-red-50">Remove</button>
+                                <button class="text-blue-600 border border-blue-100 px-3 py-1 rounded text-xs font-medium hover:bg-blue-50">Save for later</button>
+                            </div>
+                        </div>
+                        <div class="text-right ml-auto mt-2 md:mt-0">
+                            <span class="block font-bold text-lg mb-2">$78.99</span>
+                            <div class="inline-flex items-center border border-gray-200 rounded-md bg-white">
+                                <button onclick="changeQty(this, -1)" class="px-3 py-1 border-r border-gray-200 text-gray-600 hover:bg-gray-50"><i class="fas fa-minus text-[10px]"></i></button>
+                                <input type="text" value="1" class="w-10 text-center text-sm font-medium outline-none bg-transparent" readonly>
+                                <button onclick="changeQty(this, 1)" class="px-3 py-1 border-l border-gray-200 text-gray-600 hover:bg-gray-50"><i class="fas fa-plus text-[10px]"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-start border-b border-gray-100 pb-5 mb-5">
+                        <img src="index/bag.png" class="w-24 h-24 rounded border p-2 object-contain bg-blue-50">
+                        <div class="ml-4 flex-1 mt-2 md:mt-0">
+                            <h3 class="text-[#1C1C1C] font-medium leading-tight">T-shirts with multiple colors, for men and lady</h3>
+                            <p class="text-sm custom-gray mt-1">Size: medium, Color: blue, Material: Plastic<br>Seller: Best factory LLC</p>
+                            <div class="flex gap-2 mt-3">
+                                <button class="text-red-500 border border-red-100 px-3 py-1 rounded text-xs font-medium">Remove</button>
+                                <button class="text-blue-600 border border-blue-100 px-3 py-1 rounded text-xs font-medium">Save for later</button>
+                            </div>
+                        </div>
+                        <div class="text-right ml-auto mt-2 md:mt-0">
+                            <span class="block font-bold text-lg mb-2">$39.00</span>
+                            <div class="inline-flex items-center border border-gray-200 rounded-md bg-white">
+                                <button onclick="changeQty(this, -1)" class="px-3 py-1 border-r border-gray-200 text-gray-600 hover:bg-gray-50"><i class="fas fa-minus text-[10px]"></i></button>
+                                <input type="text" value="3" class="w-10 text-center text-sm font-medium outline-none bg-transparent" readonly>
+                                <button onclick="changeQty(this, 1)" class="px-3 py-1 border-l border-gray-200 text-gray-600 hover:bg-gray-50"><i class="fas fa-plus text-[10px]"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-start border-b border-gray-100 pb-5 mb-5">
+                        <img src="index/lamp.png" class="w-24 h-24 rounded border p-2 object-contain">
+                        <div class="ml-4 flex-1 mt-2 md:mt-0">
+                            <h3 class="text-[#1C1C1C] font-medium leading-tight">T-shirts with multiple colors, for men and lady</h3>
+                            <p class="text-sm custom-gray mt-1">Size: medium, Color: blue, Material: Plastic<br>Seller: Artel Market</p>
+                            <div class="flex gap-2 mt-3">
+                                <button class="text-red-500 border border-red-100 px-3 py-1 rounded text-xs font-medium">Remove</button>
+                                <button class="text-blue-600 border border-blue-100 px-3 py-1 rounded text-xs font-medium">Save for later</button>
+                            </div>
+                        </div>
+                        <div class="text-right ml-auto mt-2 md:mt-0">
+                            <span class="block font-bold text-lg mb-2">$170.50</span>
+                            <div class="inline-flex items-center border border-gray-200 rounded-md bg-white">
+                                <button onclick="changeQty(this, -1)" class="px-3 py-1 border-r border-gray-200 text-gray-600 hover:bg-gray-50"><i class="fas fa-minus text-[10px]"></i></button>
+                                <input type="text" value="1" class="w-10 text-center text-sm font-medium outline-none bg-transparent" readonly>
+                                <button onclick="changeQty(this, 1)" class="px-3 py-1 border-l border-gray-200 text-gray-600 hover:bg-gray-50"><i class="fas fa-plus text-[10px]"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <button class="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium text-sm flex items-center shadow-sm hover:bg-blue-700">
+                            <i class="fas fa-arrow-left mr-2"></i> Back to shop
+                        </button>
+                        <button class="text-blue-600 border border-gray-200 px-5 py-2 rounded-lg font-medium text-sm hover:bg-gray-50">
+                            Remove all
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-10 py-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-gray-200 p-3 rounded-full h-10 w-10 flex items-center justify-center"><i class="fas fa-lock text-gray-500 text-xs"></i></div>
+                        <div><p class="font-medium text-sm">Secure payment</p><p class="text-xs custom-gray">Have you ever finally just</p></div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-gray-200 p-3 rounded-full h-10 w-10 flex items-center justify-center"><i class="fas fa-comment text-gray-500 text-xs"></i></div>
+                        <div><p class="font-medium text-sm">Customer support</p><p class="text-xs custom-gray">Have you ever finally just</p></div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-gray-200 p-3 rounded-full h-10 w-10 flex items-center justify-center"><i class="fas fa-truck text-gray-500 text-xs"></i></div>
+                        <div><p class="font-medium text-sm">Free delivery</p><p class="text-xs custom-gray">Have you ever finally just</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full lg:w-[320px] space-y-4">
+                <div class="bg-white p-5 rounded-lg border border-gray-200">
+                    <p class="text-sm text-gray-600 mb-2">Have a coupon?</p>
+                    <div class="flex">
+                        <input type="text" placeholder="Add coupon" class="flex-grow border border-gray-200 rounded-l-md px-3 py-2 text-sm outline-none">
+                        <button class="border border-l-0 border-gray-200 rounded-r-md px-4 py-2 text-blue-600 font-semibold text-sm hover:bg-blue-50">Apply</button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-lg border border-gray-200 shadow-sm">
+                    <div class="space-y-2 text-gray-600 text-sm">
+                        <div class="flex justify-between"><span>Subtotal:</span> <span>$1403.97</span></div>
+                        <div class="flex justify-between text-red-500"><span>Discount:</span> <span>- $60.00</span></div>
+                        <div class="flex justify-between text-green-500"><span>Tax:</span> <span>+ $14.00</span></div>
+                    </div>
+                    <hr class="my-4 border-gray-100">
+                    <div class="flex justify-between font-bold text-lg mb-6"><span>Total:</span> <span>$1357.97</span></div>
+                    <button class="w-full bg-[#00B517] text-white py-3 rounded-lg font-bold text-lg hover:bg-green-600">Checkout</button>
+                    <div class="flex justify-center gap-3 mt-5 opacity-40 grayscale">
+                        <i class="fab fa-cc-visa text-2xl"></i>
+                        <i class="fab fa-cc-mastercard text-2xl"></i>
+                        <i class="fab fa-cc-paypal text-2xl"></i>
+                        <i class="fab fa-apple-pay text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg border border-gray-200 mt-10">
+            <h2 class="text-lg font-bold mb-5">Saved for later</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="flex flex-col">
+                    <div class="bg-gray-100 rounded-lg h-48 flex items-center justify-center p-6 border border-transparent hover:border-blue-100">
+                        <img src="index/mobiless.png" class="max-h-full object-contain">
+                    </div>
+                    <div class="mt-3">
+                        <p class="font-bold text-lg text-[#1C1C1C]">$99.50</p>
+                        <p class="text-sm text-[#8B96A5] mt-1 leading-tight">GoPro HERO6 4K Action Camera - Black</p>
+                        <button class="mt-3 w-full border border-gray-200 text-blue-600 py-2 rounded-lg text-sm font-medium flex items-center justify-center hover:bg-blue-50">
+                            <i class="fas fa-shopping-cart mr-2"></i> Move to cart
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <div class="bg-gray-100 rounded-lg h-48 flex items-center justify-center p-6 border border-transparent hover:border-blue-100">
+                        <img src="index/iphone.png" class="max-h-full object-contain">
+                    </div>
+                    <div class="mt-3">
+                        <p class="font-bold text-lg text-[#1C1C1C]">$99.50</p>
+                        <p class="text-sm text-[#8B96A5] mt-1 leading-tight">GoPro HERO6 4K Action Camera - Black</p>
+                        <button class="mt-3 w-full border border-gray-200 text-blue-600 py-2 rounded-lg text-sm font-medium flex items-center justify-center hover:bg-blue-50">
+                            <i class="fas fa-shopping-cart mr-2"></i> Move to cart
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <div class="bg-gray-100 rounded-lg h-48 flex items-center justify-center p-6 border border-transparent hover:border-blue-100">
+                        <img src="index/watch.png" class="max-h-full object-contain">
+                    </div>
+                    <div class="mt-3">
+                        <p class="font-bold text-lg text-[#1C1C1C]">$99.50</p>
+                        <p class="text-sm text-[#8B96A5] mt-1 leading-tight">GoPro HERO6 4K Action Camera - Black</p>
+                        <button class="mt-3 w-full border border-gray-200 text-blue-600 py-2 rounded-lg text-sm font-medium flex items-center justify-center hover:bg-blue-50">
+                            <i class="fas fa-shopping-cart mr-2"></i> Move to cart
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <div class="bg-gray-100 rounded-lg h-48 flex items-center justify-center p-6 border border-transparent hover:border-blue-100">
+                        <img src="index/laptop.png" class="max-h-full object-contain">
+                    </div>
+                    <div class="mt-3">
+                        <p class="font-bold text-lg text-[#1C1C1C]">$99.50</p>
+                        <p class="text-sm text-[#8B96A5] mt-1 leading-tight">GoPro HERO6 4K Action Camera - Black</p>
+                        <button class="mt-3 w-full border border-gray-200 text-blue-600 py-2 rounded-lg text-sm font-medium flex items-center justify-center hover:bg-blue-50">
+                            <i class="fas fa-shopping-cart mr-2"></i> Move to cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+function changeQty(btn, change) {
+    const container = btn.closest('.cart-item');
+    const input = container.querySelector('.qty-input');
+    const priceEl = container.querySelector('.item-price');
+
+    let qty = parseInt(input.value) + change;
+    if (qty < 1) qty = 1;
+    input.value = qty;
+
+    const basePrice = parseFloat(container.getAttribute('data-price'));
+    const newPrice = (basePrice * qty).toFixed(2);
+
+    priceEl.innerText = `$${newPrice}`;
+
+    updateTotal();
+}
+
+function updateTotal() {
+    let total = 0;
+
+    document.querySelectorAll('.item-price').forEach(el => {
+        total += parseFloat(el.innerText.replace('$', ''));
+    });
+
+    document.getElementById('subtotal').innerText = `$${total.toFixed(2)}`;
+    document.getElementById('grand-total').innerText = `$${(total - 60 + 14).toFixed(2)}`;
+}
+
+window.onload = updateTotal;
+</script>
+</body>
+<section class="max-w-[1200px] mx-auto px-4 mb-10">
+    <div class="bg-[#0067FF] rounded-lg p-8 flex justify-between items-center relative overflow-hidden">
+        <div class="absolute right-0 top-0 h-full w-1/3 bg-blue-500 skew-x-[-20deg] translate-x-20 opacity-30"></div>
+        
+        <div class="relative z-10">
+            <h2 class="text-white text-2xl font-semibold">Super discount on more than 100 USD</h2>
+            <p class="text-white text-opacity-80 mt-1">Have you ever finally just write dummy info</p>
+        </div>
+        <button class="bg-[#FF9017] text-white px-6 py-3 rounded-lg font-bold hover:bg-orange-600 transition relative z-10">
+            Shop now
+        </button>
+    </div>
+</section>
+
+<footer class="bg-white border-t pt-10">
+    <div class="max-w-[1200px] mx-auto px-4 grid grid-cols-1 md:grid-cols-6 gap-8 pb-10">
+        <div class="md:col-span-2">
+            <div class="flex items-center mb-4">
+                <div class="bg-[#0D6EFD] w-10 h-10 flex items-center justify-center rounded-lg mr-2">
+                    <i class="fas fa-shopping-bag text-white text-lg"></i>
+                </div>
+                <span class="text-[#0D6EFD] text-xl font-bold">Brand</span>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                Best information about the company gies here but now lorem ipsum is
+            </p>
+            <div class="flex space-x-3">
+                <a href="#" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:bg-blue-500 hover:text-white"><i class="fab fa-facebook-f text-sm"></i></a>
+                <a href="#" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:bg-blue-400 hover:text-white"><i class="fab fa-twitter text-sm"></i></a>
+                <a href="#" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:bg-blue-700 hover:text-white"><i class="fab fa-linkedin-in text-sm"></i></a>
+                <a href="#" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:bg-pink-500 hover:text-white"><i class="fab fa-instagram text-sm"></i></a>
+                <a href="#" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:bg-red-600 hover:text-white"><i class="fab fa-youtube text-sm"></i></a>
+            </div>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-sm mb-4">About</h4>
+            <ul class="text-gray-400 text-sm space-y-2">
+                <li><a href="#" class="hover:text-blue-500">About Us</a></li>
+                <li><a href="#" class="hover:text-blue-500">Find store</a></li>
+                <li><a href="#" class="hover:text-blue-500">Categories</a></li>
+                <li><a href="#" class="hover:text-blue-500">Blogs</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-sm mb-4">Partnership</h4>
+            <ul class="text-gray-400 text-sm space-y-2">
+                <li><a href="#" class="hover:text-blue-500">About Us</a></li>
+                <li><a href="#" class="hover:text-blue-500">Find store</a></li>
+                <li><a href="#" class="hover:text-blue-500">Categories</a></li>
+                <li><a href="#" class="hover:text-blue-500">Blogs</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-sm mb-4">Information</h4>
+            <ul class="text-gray-400 text-sm space-y-2">
+                <li><a href="#" class="hover:text-blue-500">Help Center</a></li>
+                <li><a href="#" class="hover:text-blue-500">Money Refund</a></li>
+                <li><a href="#" class="hover:text-blue-500">Shipping</a></li>
+                <li><a href="#" class="hover:text-blue-500">Contact us</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-sm mb-4">Get app</h4>
+            <div class="space-y-2">
+                <a href="#" class="block bg-black p-2 rounded-lg border border-gray-700">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" class="w-full">
+                </a>
+                <a href="#" class="block bg-black p-2 rounded-lg border border-gray-700">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" class="w-full">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-gray-100 py-4 border-t border-gray-200">
+        <div class="max-w-[1200px] mx-auto px-4 flex justify-between items-center text-sm text-gray-500">
+            <p>© 2023 Ecommerce.</p>
+            <div class="flex items-center cursor-pointer hover:text-gray-800">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" class="w-5 h-3 mr-2">
+                <span>English</span>
+                <i class="fas fa-chevron-up ml-2 text-[10px]"></i>
+            </div>
+        </div>
+    </div>
+</footer>
+</html>

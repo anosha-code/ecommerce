@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand - Grid Layout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #F7F8F9; font-family: 'Inter', sans-serif; color: #1C1C1C; }
+        .sidebar-container { width: 260px; }
+        .product-card { background: white; border: 1px solid #DEE2E7; border-radius: 6px; padding: 15px; transition: 0.3s; }
+        .product-card:hover { border-color: #0D6EFD; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .img-container { height: 180px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+<header class="bg-white border-b">
+
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+        
+        <!-- LEFT: BRAND -->
+        <div class="text-3xl font-bold text-[#0D6EFD] flex items-center">
+            <div class="bg-[#0D6EFD] text-white p-2 rounded-lg mr-2">
+                <i class="fas fa-shopping-bag"></i>
+            </div>
+            Brand
+        </div>
+
+        <!-- CENTER: SEARCH -->
+        <div class="flex-1 max-w-2xl mx-10 flex border-2 border-[#0D6EFD] rounded-lg overflow-hidden">
+            <input type="text" placeholder="Search" class="w-full px-4 py-2 outline-none">
+            
+            <select class="border-l px-3 bg-white outline-none">
+                <option>All category</option>
+            </select>
+
+            <button class="bg-[#0D6EFD] text-white px-8 py-2 font-semibold">
+                Search
+            </button>
+        </div>
+
+        <div class="flex space-x-6 text-[#8B96A5] text-[12px] text-center shrink-0">
+            <div class="cursor-pointer hover:text-[#0D6EFD]">
+                <i class="fas fa-user text-[20px] mb-1 block mx-auto"></i> 
+                Profile
+            </div>
+            <div class="cursor-pointer hover:text-[#0D6EFD]">
+                <i class="fas fa-comment text-[20px] mb-1 block mx-auto"></i> 
+                Message
+            </div>
+            <div class="cursor-pointer hover:text-[#0D6EFD]">
+                <i class="fas fa-heart text-[20px] mb-1 block mx-auto"></i> 
+                Orders
+            </div>
+            <div class="cursor-pointer hover:text-[#0D6EFD]">
+                <i class="fas fa-shopping-cart text-[20px] mb-1 block mx-auto"></i> 
+                My cart
+            </div>
+
+    </div>
+
+</header>
+ 
+    <!-- SECOND NAVBAR -->
+<div class="bg-[#F7F8F9] border-b">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between text-sm">
+        
+        <!-- LEFT SIDE -->
+        <div class="flex items-center gap-6 text-[#1C1C1C]">
+
+            <!-- ALL CATEGORY -->
+            <div class="flex items-center gap-2 cursor-pointer hover:text-[#0D6EFD]">
+                <i class="fas fa-bars"></i>
+                <span>All category</span>
+                <option>Auto Mobiles</option>
+                <option>Fashion</option>
+            </div>
+
+            <a href="#" class="hover:text-[#0D6EFD]">Hot offers</a>
+            <a href="#" class="hover:text-[#0D6EFD]">Gift boxes</a>
+            <a href="#" class="hover:text-[#0D6EFD]">Projects</a>
+            <a href="#" class="hover:text-[#0D6EFD]">Menu item</a>
+
+            <!-- HELP DROPDOWN -->
+            <div class="relative group cursor-pointer">
+                <div class="flex items-center gap-1 hover:text-[#0D6EFD]">
+                    Help <i class="fas fa-chevron-down text-xs"></i>
+                </div>
+
+                <div class="absolute hidden group-hover:block bg-white border mt-2 rounded shadow-md w-40 z-50">
+                    <div class="px-4 py-2 hover:bg-gray-100">Support</div>
+                    <div class="px-4 py-2 hover:bg-gray-100">Contact</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="flex items-center gap-6 text-[#1C1C1C] font-medium text-sm">
+
+    <div class="relative group">
+        <div id="currencyBtn" class="flex items-center gap-1 cursor-pointer hover:text-[#0D6EFD]">
+            <span id="selectedCurrency">English, USD</span>
+            <i class="fas fa-chevron-down text-[10px] text-gray-400"></i>
+        </div>
+
+        <div id="currencyMenu" class="hidden absolute right-0 bg-white border border-gray-200 mt-2 rounded-md shadow-lg w-40 z-50 py-1">
+            <div class="px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectCurrency('English, USD')">English, USD</div>
+            <div class="px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectCurrency('Urdu, PKR')">Urdu, PKR</div>
+            <div class="px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectCurrency('German, EUR')">German, EUR</div>
+        </div>
+    </div>
+
+    <div class="relative group">
+        <div id="shipBtn" class="flex items-center gap-2 cursor-pointer hover:text-[#0D6EFD]">
+            <span>Ship to</span>
+            <img id="selectedFlag" src="https://flagcdn.com/w20/de.png" class="w-5 h-auto rounded-sm">
+            <i class="fas fa-chevron-down text-[10px] text-gray-400"></i>
+        </div>
+
+        <div id="shipMenu" class="hidden absolute right-0 bg-white border border-gray-200 mt-2 rounded-md shadow-lg w-44 z-50 py-1">
+            <div class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectCountry('Germany','https://flagcdn.com/w20/de.png')">
+                <img src="https://flagcdn.com/w20/de.png" class="w-5"> Germany
+            </div>
+            <div class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectCountry('Pakistan','https://flagcdn.com/w20/pk.png')">
+                <img src="https://flagcdn.com/w20/pk.png" class="w-5"> Pakistan
+            </div>
+            <div class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 cursor-pointer" onclick="selectCountry('USA','https://flagcdn.com/w20/us.png')">
+                <img src="https://flagcdn.com/w20/us.png" class="w-5"> USA
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+
+    </div>
+</div>
+
+    
+
+    <main class="container mx-auto px-4">
+    <nav class="text-gray-500 text-sm mb-4">
+    <a href="index.html" class="hover:text-blue-600">Home</a> > 
+    <a href="clothings.html" class="hover:text-blue-600">Clothings</a> > 
+    <a href="product.html" class="hover:text-blue-600 font-semibold">Men's wear</a> >
+    <a href="mens-shirts.html" class="text-blue-600 font-bold">Summer Shirts</a>
+</nav>
+
+    <div class="flex gap-6">
+        <aside class="sidebar-container hidden md:block text-sm">
+
+    <!-- CATEGORY -->
+    <div class="mb-5">
+        <div class="flex justify-between items-center mb-2">
+            <h3 class="font-semibold">Category</h3>
+            <i class="fas fa-chevron-up text-xs text-gray-400"></i>
+        </div>
+
+        <ul class="space-y-2 text-[#505050]">
+            <li class="cursor-pointer hover:text-[#0D6EFD]">Mobile accessory</li>
+            <li class="cursor-pointer hover:text-[#0D6EFD]">Electronics</li>
+            <li class="cursor-pointer hover:text-[#0D6EFD]">Smartphones</li>
+            <li class="cursor-pointer hover:text-[#0D6EFD]">Modern tech</li>
+            <li class="text-[#0D6EFD] cursor-pointer">See all</li>
+        </ul>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- BRANDS -->
+    <div class="mb-5">
+        <div class="flex justify-between items-center mb-2">
+            <h3 class="font-semibold">Brands</h3>
+            <i class="fas fa-chevron-up text-xs text-gray-400"></i>
+        </div>
+
+        <div class="space-y-2">
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" checked class="accent-[#0D6EFD]">
+                Samsung
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" checked class="accent-[#0D6EFD]">
+                Apple
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="accent-[#0D6EFD]">
+                Huawei
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" checked class="accent-[#0D6EFD]">
+                Poco
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="accent-[#0D6EFD]">
+                Lenovo
+            </label>
+
+            <span class="text-[#0D6EFD] cursor-pointer">See all</span>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- FEATURES -->
+    <div class="mb-5">
+        <div class="flex justify-between items-center mb-2">
+            <h3 class="font-semibold">Features</h3>
+            <i class="fas fa-chevron-up text-xs text-gray-400"></i>
+        </div>
+
+        <div class="space-y-2">
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" checked class="accent-[#0D6EFD]">
+                Metallic
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="accent-[#0D6EFD]">
+                Plastic cover
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="accent-[#0D6EFD]">
+                8GB Ram
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="accent-[#0D6EFD]">
+                Super power
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="accent-[#0D6EFD]">
+                Large Memory
+            </label>
+
+            <span class="text-[#0D6EFD] cursor-pointer">See all</span>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- EXTRA -->
+    <div class="space-y-3 text-[#505050]">
+        <div class="flex justify-between cursor-pointer">
+            <span>Price range</span>
+            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+        </div>
+        <div class="flex justify-between cursor-pointer">
+            <span>Condition</span>
+            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+        </div>
+        <div class="flex justify-between cursor-pointer">
+            <span>Ratings</span>
+            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+        </div>
+        <div class="flex justify-between cursor-pointer">
+            <span>Manufacturer</span>
+            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+        </div>
+    </div>
+
+</aside>
+        <!-- RIGHT SIDE -->
+<section class="flex-1">
+
+    <!-- FILTER BAR -->
+    <div class="bg-white border border-[#DEE2E7] rounded-lg p-3 flex justify-between items-center mb-4">
+        <div class="text-sm">12,911 items in <span class="font-bold">Mobile accessory</span></div>
+        <div class="flex items-center gap-4">
+            <label class="flex items-center text-sm">
+                <input type="checkbox" class="mr-2" checked> Verified only
+            </label>
+            <select class="border rounded p-1 text-sm outline-none">
+                <option>Featured</option>
+            </select>
+        </div>
+    </div>
+<!-- ACTIVE FILTERS -->
+<div class="flex flex-wrap gap-2 mb-5 items-center">
+
+    <span class="border border-[#0D6EFD] px-3 py-1 rounded text-sm flex items-center gap-2">
+        Samsung <i class="fas fa-times text-gray-400 cursor-pointer"></i>
+    </span>
+
+    <span class="border border-[#0D6EFD] px-3 py-1 rounded text-sm flex items-center gap-2">
+        Apple <i class="fas fa-times text-gray-400 cursor-pointer"></i>
+    </span>
+
+    <span class="border border-[#0D6EFD] px-3 py-1 rounded text-sm flex items-center gap-2">
+        Poco <i class="fas fa-times text-gray-400 cursor-pointer"></i>
+    </span>
+
+    <span class="border border-[#0D6EFD] px-3 py-1 rounded text-sm flex items-center gap-2">
+        Metallic <i class="fas fa-times text-gray-400 cursor-pointer"></i>
+    </span>
+
+   <span class="border border-[#0D6EFD] px-3 py-1 rounded text-sm flex items-center gap-1">
+    <span>4 Star</span>
+    <i class="fas fa-times text-gray-400 cursor-pointer ml-1"></i>
+</span>
+<span class="border border-[#0D6EFD] px-3 py-1 rounded text-sm flex items-center gap-1">
+    <span>3 Star</span>
+    <i class="fas fa-times text-gray-400 cursor-pointer ml-1"></i>
+</span>
+
+    <!-- CLEAR -->
+    <span class="text-[#0D6EFD] text-sm cursor-pointer ml-2">
+        Clear all filter
+    </span>
+
+</div>
+
+    <!-- PRODUCT GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        
+
+    <!-- CARD 1 -->
+    <div class="product-card">
+        <div class="img-container">
+            <img src="index/phones.png" class="max-h-full object-contain">
+        </div>
+        <div class="relative">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-bold">$99.50</span>
+                <span class="text-gray-400 line-through text-sm">$1128.00</span>
+            </div>
+            <div class="text-[#FF9017] text-sm my-1">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star text-gray-200"></i>
+                <span class="text-gray-400 ml-1">7.5</span>
+            </div>
+            <p class="text-[#505050] text-sm">GoPro HERO6 4K Action Camera - Black</p>
+            <button class="absolute top-0 right-0 border p-2 rounded-lg text-[#0D6EFD]">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="product-card">
+        <div class="img-container">
+            <img src="index/iphone.png" class="max-h-full object-contain">
+        </div>
+        <div class="relative">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-bold">$99.50</span>
+                <span class="text-gray-400 line-through text-sm">$1128.00</span>
+            </div>
+            <div class="text-[#FF9017] text-sm my-1">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star text-gray-200"></i><i class="fas fa-star text-gray-200"></i>
+                <span class="text-gray-400 ml-1">5.9</span>
+            </div>
+            <p class="text-[#505050] text-sm">GoPro HERO6 4K Action Camera - Black</p>
+            <button class="absolute top-0 right-0 border p-2 rounded-lg text-[#0D6EFD]">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="product-card">
+        <div class="img-container">
+            <img src="index/mobile.png" class="max-h-full object-contain">
+        </div>
+        <div class="relative">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-bold">$99.50</span>
+                <span class="text-gray-400 line-through text-sm">$1128.00</span>
+            </div>
+            <div class="text-[#FF9017] text-sm my-1">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star text-gray-200"></i>
+                <span class="text-gray-400 ml-1">7.5</span>
+            </div>
+            <p class="text-[#505050] text-sm">GoPro HERO6 4K Action Camera - Black</p>
+            <button class="absolute top-0 right-0 border p-2 rounded-lg text-[#0D6EFD]">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="product-card">
+        <div class="img-container">
+            <img src="index/mobiless.png" class="max-h-full object-contain">
+        </div>
+        <div class="relative">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-bold">$99.50</span>
+                <span class="text-gray-400 line-through text-sm">$1128.00</span>
+            </div>
+            <div class="text-[#FF9017] text-sm my-1">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star text-gray-200"></i>
+                <span class="text-gray-400 ml-1">7.5</span>
+            </div>
+            <p class="text-[#505050] text-sm">GoPro HERO6 4K Action Camera - Black</p>
+            <button class="absolute top-0 right-0 border p-2 rounded-lg text-[#0D6EFD]">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="product-card">
+        <div class="img-container">
+            <img src="index/camera.png" class="max-h-full object-contain">
+        </div>
+        <div class="relative">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-bold">$99.50</span>
+                <span class="text-gray-400 line-through text-sm">$1128.00</span>
+            </div>
+            <div class="text-[#FF9017] text-sm my-1">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star text-gray-200"></i>
+                <span class="text-gray-400 ml-1">7.5</span>
+            </div>
+            <p class="text-[#505050] text-sm">GoPro HERO6 4K Action Camera - Black</p>
+            <button class="absolute top-0 right-0 border p-2 rounded-lg text-[#0D6EFD]">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CARD 6 -->
+    <div class="product-card">
+        <div class="img-container">
+            <img src="index/iphone.png" class="max-h-full object-contain">
+        </div>
+        <div class="relative">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-bold">$99.50</span>
+                <span class="text-gray-400 line-through text-sm">$1128.00</span>
+            </div>
+            <div class="text-[#FF9017] text-sm my-1">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star text-gray-200"></i>
+                <span class="text-gray-400 ml-1">7.5</span>
+            </div>
+            <p class="text-[#505050] text-sm">GoPro HERO6 4K Action Camera - Black</p>
+            <button class="absolute top-0 right-0 border p-2 rounded-lg text-[#0D6EFD]">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CARD 7 -->
+    <div class="product-card">
+        <div class="img-container">
+            <img src="index/laptop.png" class="max-h-full object-contain">
+        </div>
+        <div class="relative">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-bold">$99.50</span>
+                <span class="text-gray-400 line-through text-sm">$1128.00</span>
+            </div>
+            <div class="text-[#FF9017] text-sm my-1">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star text-gray-200"></i>
+                <span class="text-gray-400 ml-1">7.5</span>
+            </div>
+            <p class="text-[#505050] text-sm">GoPro HERO6 4K Action Camera - Black</p>
+            <button class="absolute top-0 right-0 border p-2 rounded-lg text-[#0D6EFD]">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CARD 8 -->
+    <div class="product-card">
+        <div class="img-container">
+            <img src="index/watch.png" class="max-h-full object-contain">
+        </div>
+        <div class="relative">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-bold">$99.50</span>
+                <span class="text-gray-400 line-through text-sm">$1128.00</span>
+            </div>
+            <div class="text-[#FF9017] text-sm my-1">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star text-gray-200"></i>
+                <span class="text-gray-400 ml-1">7.5</span>
+            </div>
+            <p class="text-[#505050] text-sm">GoPro HERO6 4K Action Camera - Black</p>
+            <button class="absolute top-0 right-0 border p-2 rounded-lg text-[#0D6EFD]">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CARD 9 -->
+    <div class="product-card">
+        <div class="img-container">
+            <img src="index/phones.png" class="max-h-full object-contain">
+        </div>
+        <div class="relative">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-bold">$99.50</span>
+                <span class="text-gray-400 line-through text-sm">$1128.00</span>
+            </div>
+            <div class="text-[#FF9017] text-sm my-1">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star text-gray-200"></i>
+                <span class="text-gray-400 ml-1">7.5</span>
+            </div>
+            <p class="text-[#505050] text-sm">GoPro HERO6 4K Action Camera - Black</p>
+            <button class="absolute top-0 right-0 border p-2 rounded-lg text-[#0D6EFD]">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+    </div> 
+   </div> 
+</section>
+
+</div>
+</div> 
+<div class="flex justify-end mt-8 mb-10">
+                    <div class="flex items-center border rounded-md bg-white text-sm overflow-hidden shadow-sm">
+                        <select class="p-2 border-r"><option>Show 10</option></select>
+                        <button class="p-2 px-3 border-r"><i class="fas fa-chevron-left text-xs"></i></button>
+                        <button class="p-2 px-4 border-r bg-gray-100 font-bold">1</button>
+                        <button class="p-2 px-4 border-r">2</button>
+                        <button class="p-2 px-4 border-r">3</button>
+                        <button class="p-2 px-3"><i class="fas fa-chevron-right text-xs"></i></button>
+                    </div>
+                </div>
+            </section>
+
+</section>
+</div>
+</main>   
+            
+        </div>
+    </main>
+    <section class="bg-[#F7F7F7] py-10 border-t border-gray-200">
+        <div class="container mx-auto text-center px-4">
+            <h3 class="text-xl font-bold mb-1">Subscribe on our newsletter</h3>
+            <p class="text-gray-500 mb-6 text-sm">Get daily news on upcoming offers from many suppliers all over the world</p>
+            <div class="flex max-w-md mx-auto gap-2">
+                <div class="relative flex-1">
+                    <i class="far fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="email" placeholder="Email" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md outline-none text-sm">
+                </div>
+                <button class="bg-[#0D6EFD] text-white px-5 py-2 rounded-md font-medium text-sm shadow-sm">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    
+
+<footer class="bg-white border-t pt-10 pb-6 font-sans">
+    <div class="container mx-auto px-6">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 mb-10">
+            
+            <div class="lg:col-span-4">
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="bg-blue-500 p-2 rounded-lg text-white">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                    </div>
+                    <span class="text-blue-500 text-2xl font-bold">Brand</span>
+                </div>
+                <p class="text-gray-600 text-[15px] leading-relaxed mb-6 max-w-xs">
+                    Best information about the company goes here but now lorem ipsum is
+                </p>
+                <div class="flex space-x-3">
+                    <a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-300 rounded-full text-white hover:bg-blue-600 transition">
+                        <i class="fab fa-facebook-f text-sm"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-300 rounded-full text-white hover:bg-blue-400 transition">
+                        <i class="fab fa-twitter text-sm"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-300 rounded-full text-white hover:bg-blue-700 transition">
+                        <i class="fab fa-linkedin-in text-sm"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-300 rounded-full text-white hover:bg-pink-500 transition">
+                        <i class="fab fa-instagram text-sm"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-300 rounded-full text-white hover:bg-red-600 transition">
+                        <i class="fab fa-youtube text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">About</h4>
+                    <ul class="text-gray-400 space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-gray-600">About Us</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Find store</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Categories</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Blogs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">Partnership</h4>
+                    <ul class="text-gray-400 space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-gray-600">About Us</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Find store</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Categories</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Blogs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">Information</h4>
+                    <ul class="text-gray-400 space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-gray-600">Help Center</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Money Refund</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Shipping</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Contact us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">For users</h4>
+                    <ul class="text-gray-400 space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-gray-600">Login</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Register</a></li>
+                        <li><a href="#" class="hover:text-gray-600">Settings</a></li>
+                        <li><a href="#" class="hover:text-gray-600">My Orders</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2">
+                <h4 class="font-bold text-gray-800 mb-4">Get app</h4>
+                <div class="flex flex-col space-y-2">
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" class="w-32 cursor-pointer shadow-sm rounded-md" alt="App Store">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" class="w-32 cursor-pointer shadow-sm rounded-md" alt="Google Play">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-gray-100 border-t py-4">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+            <p>© 2026 E.COMMERCE</p>
+            <div class="flex items-center space-x-2 cursor-pointer mt-3 md:mt-0">
+               <img src="https://flagcdn.com/w20/gb.png" class="w-5" alt="English"> 
+                <span class="flex items-center">English <i class="fas fa-chevron-up ml-2 text-[10px]"></i></span>
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+    // Dropdown toggle logic
+    const currencyBtn = document.getElementById('currencyBtn');
+    const currencyMenu = document.getElementById('currencyMenu');
+    const shipBtn = document.getElementById('shipBtn');
+    const shipMenu = document.getElementById('shipMenu');
+
+    currencyBtn.addEventListener('click', (e) => {
+        currencyMenu.classList.toggle('hidden');
+        shipMenu.classList.add('hidden'); // Close other menu
+        e.stopPropagation();
+    });
+
+    shipBtn.addEventListener('click', (e) => {
+        shipMenu.classList.toggle('hidden');
+        currencyMenu.classList.add('hidden'); // Close other menu
+        e.stopPropagation();
+    });
+
+    // Close menus when clicking outside
+    window.addEventListener('click', () => {
+        currencyMenu.classList.add('hidden');
+        shipMenu.classList.add('hidden');
+    });
+
+    // Selection functions
+    function selectCurrency(val) {
+        document.getElementById('selectedCurrency').innerText = val;
+    }
+
+    function selectCountry(name, flagUrl) {
+        document.getElementById('selectedFlag').src = flagUrl;
+        // Agar aap text bhi change karna chahen toh yahan logic add kar sakte hain
+    }
+</script>
+</body>
